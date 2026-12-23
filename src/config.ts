@@ -1,11 +1,14 @@
 const whatsappNumber = '51982859073'
 
-export type ContactIntent = 'proyecto' | 'formacion' | 'academy' | 'alianza'
+export type ContactIntent = 'proyecto' | 'formacion' | 'academy' | 'alianza' | 'curso' | 'charla' | 'aviso'
 const messages: Record<ContactIntent, string> = {
   proyecto: 'Hola Neuracode, quiero revisar un proceso o proyecto para evaluar una solución de IA o automatización.',
   formacion: 'Hola Neuracode, quiero información sobre formación corporativa para mi equipo.',
   academy: 'Hola Neuracode, quiero recibir información de próximos workshops y webinars de Academy.',
   alianza: 'Hola Neuracode, quiero conversar sobre una alianza.',
+  curso: 'Hola Neuracode, quiero reservar mi lugar en el curso en vivo.',
+  charla: 'Hola Neuracode, quiero reservar mi lugar en la charla gratuita.\nNombre:\nRol:\nLo que más frena a mi equipo:',
+  aviso: 'Hola Neuracode, avísame cuando abra la inscripción al curso en vivo.',
 }
 export const whatsappUrl = (intent: ContactIntent = 'proyecto') => `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(messages[intent])}`
 export const config = {

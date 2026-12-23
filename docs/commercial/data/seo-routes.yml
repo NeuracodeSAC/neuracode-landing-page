@@ -46,3 +46,17 @@ routes:
     formación corporativa o Neuracode Academy.
   h1: Cuéntanos qué quieres mejorar.
   schema: []
+- path: /academy/curso-ia-para-equipos
+  title: Lidera un equipo que programa con IA | Curso en vivo de Neuracode Academy
+  h1: Lidera un equipo que programa con IA
+  schema:
+  - Course
+- path: /aprende
+  title: Aprende a sumar IA a tu equipo | Neuracode
+  h1: Aprende, paso a paso.
+  schema: []
+- path: /aprende/por-que-un-pedido-de-6-dias-tarda-31
+  title: Por qué un pedido de 6 días tarda 31 | Neuracode
+  h1: Por qué un pedido de 6 días tarda 31
+  schema:
+  - Article

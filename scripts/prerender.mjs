@@ -1,5 +1,5 @@
-import { mkdir, readFile, rm, writeFile } from 'node:fs/promises'
-import { render } from '../dist-ssr/entry-server.js'
+import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
+import { course, learnPath, render, waitTopic } from '../dist-ssr/entry-server.js'
 
 const pages = {
   '/': ['Neuracode | Consultoría de IA, Automatización y Agentes','Diseñamos e implementamos automatización con IA, agentes, analítica y software para empresas. Discovery, pilotos, integración, evaluación y formación.'],
@@ -10,6 +10,14 @@ const pages = {
   '/recursos': ['Recursos de IA, Agentes y Software | Neuracode','Videos, notas, guías y charlas sobre automatización, agentes de IA, LLMs, AI Engineering, Secure SDLC, datos y adopción empresarial.'],
   '/contacto': ['Contacto | Neuracode','Conversa con Neuracode sobre IA, automatización, agentes, software, formación corporativa o Neuracode Academy.'],
 }
+const legal = JSON.parse(await readFile('src/legal.json','utf8'))
+const drafts = process.env.VITE_SHOW_DRAFTS === '1'
+const complaintsBookReady = Boolean(legal.razonSocial && legal.ruc && legal.domicilio && legal.correoReclamos)
+pages[course.path] = [`${course.title} | Curso en vivo de Neuracode Academy`,course.summary]
+pages[learnPath] = ['Aprende a sumar IA a tu equipo | Neuracode','Una ruta gratuita de nueve temas para ver qué frena el trabajo, despejar el camino y sumar la IA con control.']
+pages[waitTopic.path] = [`${waitTopic.title} | Neuracode`,waitTopic.summary]
+if (legal.condicionesAprobadas || drafts) pages['/academy/condiciones'] = ['Condiciones del curso | Neuracode Academy','Devoluciones, comprobante, constancia de participación y uso de datos en los cursos de Neuracode Academy.']
+if (complaintsBookReady || drafts) pages['/libro-de-reclamaciones'] = ['Libro de Reclamaciones | Neuracode','Libro de Reclamaciones virtual de Neuracode, conforme al Código de Protección y Defensa del Consumidor.']
 const escapeAttribute = value => value.replaceAll('&','&amp;').replaceAll('"','&quot;')
 const base = await readFile('dist/index.html','utf8')
 for (const [route,[title,description]] of Object.entries(pages)) {
@@ -28,5 +36,13 @@ for (const [route,[title,description]] of Object.entries(pages)) {
   const directory = route === '/' ? 'dist' : `dist${route}`
   await mkdir(directory,{recursive:true})
   await writeFile(`${directory}/index.html`,html)
+}
+const urls = Object.keys(pages).map(route => `  <url><loc>https://www.neuracode.dev${route}</loc></url>`).join('\n')
+await writeFile('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`)
+if (complaintsBookReady) {
+  const { razonSocial, ruc, domicilio, correoReclamos } = legal
+  await mkdir('dist/api',{recursive:true})
+  await copyFile('server/reclamo.php','dist/api/reclamo.php')
+  await writeFile('dist/api/proveedor.json',JSON.stringify({ razonSocial, ruc, domicilio, correoReclamos }))
 }
 await rm('dist-ssr',{recursive:true,force:true})

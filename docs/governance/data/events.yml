@@ -1,5 +1,13 @@
 version: 2.0
 last_updated: 2026-08-16
-events: []
-# No future webinar/live date has been confirmed for this governance baseline.
+# Fuente que usa la web: src/course.ts. Fechas confirmadas por Jack Aguilar el 2026-12-23.
+events:
+- id: charla-2027-01
+  state: scheduled
+  date: 2027-01-26
+- id: curso-2027-02
+  state: scheduled
+  start: 2027-02-02
+  end: 2027-02-04
+  route: /academy/curso-ia-para-equipos
 # Do not copy historical dates from src/config.ts.

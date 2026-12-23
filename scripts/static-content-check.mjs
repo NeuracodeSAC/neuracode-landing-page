@@ -14,6 +14,9 @@ const assertions = {
   'dist/casos/index.html': ['50 entrevistas', 'Google Vertex AI', 'Forecasting de demanda', 'Automatización NLP'],
   'dist/academy/index.html': ['Formación práctica en IA', 'SDC Learning'],
   'dist/recursos/index.html': ['FORENSIS'],
+  'dist/academy/curso-ia-para-equipos/index.html': ['Así es el cuaderno', 'Constancia de participación'],
+  'dist/aprende/index.html': ['Ver qué frena', 'En preparación'],
+  'dist/aprende/por-que-un-pedido-de-6-dias-tarda-31/index.html': ['25 de 31 días', 'Hazlo hoy con un pedido tuyo'],
 }
 
 const exclusions = {
